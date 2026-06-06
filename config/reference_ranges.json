@@ -1,0 +1,853 @@
+{
+  "CBC": {
+    "label": "Complete Blood Count",
+    "parameters": {
+      "Hemoglobin": {
+        "unit": "g/dL",
+        "aliases": ["Hb","HGB","Haemoglobin","Hgb","Blood Hemoglobin","Serum Hemoglobin","Hb (Hemoglobin)","Hemoglobin (Hb)"],
+        "description": "Protein in red blood cells that carries oxygen",
+        "ranges": {
+          "infant":          {"low": 10.0, "high": 20.0, "critical_low": 7.0,  "critical_high": 24.0},
+          "child":           {"low": 11.0, "high": 16.0, "critical_low": 7.0,  "critical_high": 20.0},
+          "adult_male":      {"low": 13.5, "high": 17.5, "critical_low": 7.0,  "critical_high": 20.0},
+          "geriatric_male":  {"low": 12.0, "high": 17.0, "critical_low": 7.0,  "critical_high": 20.0},
+          "adult_female":    {"low": 12.0, "high": 15.5, "critical_low": 7.0,  "critical_high": 20.0},
+          "geriatric_female":{"low": 11.5, "high": 15.0, "critical_low": 7.0,  "critical_high": 20.0}
+        }
+      },
+      "WBC": {
+        "unit": "x10\u00b3/\u00b5L",
+        "aliases": ["White Blood Cells","Leukocytes","TLC","WBC Count","WBC Count (TLC)","Total Leukocyte Count","Total WBC","WBC (TLC)","Leucocytes","Total WBC Count","White Cell Count"],
+        "description": "Immune system cells that fight infection",
+        "ranges": {
+          "infant":          {"low": 6.0,  "high": 17.5, "critical_low": 2.0,  "critical_high": 30.0},
+          "child":           {"low": 5.0,  "high": 15.0, "critical_low": 2.0,  "critical_high": 30.0},
+          "adult_male":      {"low": 4.5,  "high": 11.0, "critical_low": 2.0,  "critical_high": 30.0},
+          "geriatric_male":  {"low": 4.5,  "high": 11.0, "critical_low": 2.0,  "critical_high": 30.0},
+          "adult_female":    {"low": 4.5,  "high": 11.0, "critical_low": 2.0,  "critical_high": 30.0},
+          "geriatric_female":{"low": 4.5,  "high": 11.0, "critical_low": 2.0,  "critical_high": 30.0}
+        }
+      },
+      "Platelets": {
+        "unit": "x10\u00b3/\u00b5L",
+        "aliases": ["PLT","Thrombocytes","Platelet Count","Platelet Count (PLT)","Plt Count","Blood Platelets","Thrombocyte Count","PLT Count"],
+        "description": "Cell fragments that help blood clot",
+        "ranges": {
+          "infant":          {"low": 150,  "high": 450,  "critical_low": 50,   "critical_high": 1000},
+          "child":           {"low": 150,  "high": 450,  "critical_low": 50,   "critical_high": 1000},
+          "adult_male":      {"low": 150,  "high": 400,  "critical_low": 50,   "critical_high": 1000},
+          "geriatric_male":  {"low": 150,  "high": 400,  "critical_low": 50,   "critical_high": 1000},
+          "adult_female":    {"low": 150,  "high": 400,  "critical_low": 50,   "critical_high": 1000},
+          "geriatric_female":{"low": 150,  "high": 400,  "critical_low": 50,   "critical_high": 1000}
+        }
+      },
+      "RBC": {
+        "unit": "x10\u2076/\u00b5L",
+        "aliases": ["Red Blood Cells","Erythrocytes","Total RBC","RBC Count","Red Cell Count","Erythrocyte Count","Total Red Blood Cells","Red Blood Cell Count","RBC (x10^6/uL)"],
+        "description": "Cells that carry oxygen throughout the body",
+        "ranges": {
+          "infant":          {"low": 3.8,  "high": 5.5,  "critical_low": 2.0,  "critical_high": 8.0},
+          "child":           {"low": 4.0,  "high": 5.5,  "critical_low": 2.0,  "critical_high": 8.0},
+          "adult_male":      {"low": 4.7,  "high": 6.1,  "critical_low": 2.0,  "critical_high": 8.0},
+          "geriatric_male":  {"low": 4.2,  "high": 5.8,  "critical_low": 2.0,  "critical_high": 8.0},
+          "adult_female":    {"low": 4.2,  "high": 5.4,  "critical_low": 2.0,  "critical_high": 8.0},
+          "geriatric_female":{"low": 3.8,  "high": 5.2,  "critical_low": 2.0,  "critical_high": 8.0}
+        }
+      },
+      "Hematocrit": {
+        "unit": "%",
+        "aliases": ["HCT","PCV","Packed Cell Volume","Haematocrit","Hct","Blood Volume %","Packed Cell Volume (PCV)"],
+        "description": "Percentage of blood volume made up of red blood cells",
+        "ranges": {
+          "infant":          {"low": 31.0, "high": 63.0, "critical_low": 20.0, "critical_high": 70.0},
+          "child":           {"low": 35.0, "high": 45.0, "critical_low": 20.0, "critical_high": 65.0},
+          "adult_male":      {"low": 41.0, "high": 53.0, "critical_low": 20.0, "critical_high": 65.0},
+          "geriatric_male":  {"low": 38.0, "high": 52.0, "critical_low": 20.0, "critical_high": 65.0},
+          "adult_female":    {"low": 36.0, "high": 46.0, "critical_low": 20.0, "critical_high": 65.0},
+          "geriatric_female":{"low": 34.0, "high": 45.0, "critical_low": 20.0, "critical_high": 65.0}
+        }
+      },
+      "MCV": {
+        "unit": "fL",
+        "aliases": ["Mean Corpuscular Volume","Mean Cell Volume","MCV (fl)","Mean RBC Volume"],
+        "description": "Average size of red blood cells",
+        "ranges": {
+          "infant":          {"low": 70.0, "high": 100.0,"critical_low": 50.0, "critical_high": 120.0},
+          "child":           {"low": 75.0, "high": 95.0, "critical_low": 60.0, "critical_high": 120.0},
+          "adult_male":      {"low": 80.0, "high": 100.0,"critical_low": 60.0, "critical_high": 120.0},
+          "geriatric_male":  {"low": 80.0, "high": 100.0,"critical_low": 60.0, "critical_high": 120.0},
+          "adult_female":    {"low": 80.0, "high": 100.0,"critical_low": 60.0, "critical_high": 120.0},
+          "geriatric_female":{"low": 80.0, "high": 100.0,"critical_low": 60.0, "critical_high": 120.0}
+        }
+      },
+      "MCH": {
+        "unit": "pg",
+        "aliases": ["Mean Corpuscular Hemoglobin","Mean Cell Hemoglobin","MCH (pg)","Mean Corpuscular Haemoglobin"],
+        "description": "Average amount of hemoglobin per red blood cell",
+        "ranges": {
+          "infant":          {"low": 22.0, "high": 34.0, "critical_low": 15.0, "critical_high": 45.0},
+          "child":           {"low": 25.0, "high": 33.0, "critical_low": 15.0, "critical_high": 45.0},
+          "adult_male":      {"low": 27.0, "high": 33.0, "critical_low": 15.0, "critical_high": 45.0},
+          "geriatric_male":  {"low": 27.0, "high": 33.0, "critical_low": 15.0, "critical_high": 45.0},
+          "adult_female":    {"low": 27.0, "high": 33.0, "critical_low": 15.0, "critical_high": 45.0},
+          "geriatric_female":{"low": 27.0, "high": 33.0, "critical_low": 15.0, "critical_high": 45.0}
+        }
+      },
+      "MCHC": {
+        "unit": "g/dL",
+        "aliases": ["Mean Corpuscular Hemoglobin Concentration","Mean Cell Hemoglobin Concentration","MCHC (g/dL)","Mean Corpuscular Haemoglobin Concentration"],
+        "description": "Concentration of hemoglobin in a given volume of red blood cells",
+        "ranges": {
+          "infant":          {"low": 30.0, "high": 36.0, "critical_low": 20.0, "critical_high": 40.0},
+          "child":           {"low": 32.0, "high": 36.0, "critical_low": 20.0, "critical_high": 40.0},
+          "adult_male":      {"low": 32.0, "high": 36.0, "critical_low": 20.0, "critical_high": 40.0},
+          "geriatric_male":  {"low": 32.0, "high": 36.0, "critical_low": 20.0, "critical_high": 40.0},
+          "adult_female":    {"low": 32.0, "high": 36.0, "critical_low": 20.0, "critical_high": 40.0},
+          "geriatric_female":{"low": 32.0, "high": 36.0, "critical_low": 20.0, "critical_high": 40.0}
+        }
+      },
+      "RDW": {
+        "unit": "%",
+        "aliases": ["Red Cell Distribution Width","RDW-CV","RDW-SD","Red Blood Cell Distribution Width"],
+        "description": "Variation in red blood cell size; elevated in nutritional deficiencies",
+        "ranges": {
+          "infant":          {"low": 11.5, "high": 18.0, "critical_low": 8.0,  "critical_high": 25.0},
+          "child":           {"low": 11.5, "high": 14.5, "critical_low": 8.0,  "critical_high": 20.0},
+          "adult_male":      {"low": 11.5, "high": 14.5, "critical_low": 8.0,  "critical_high": 20.0},
+          "geriatric_male":  {"low": 11.5, "high": 14.5, "critical_low": 8.0,  "critical_high": 20.0},
+          "adult_female":    {"low": 11.5, "high": 14.5, "critical_low": 8.0,  "critical_high": 20.0},
+          "geriatric_female":{"low": 11.5, "high": 14.5, "critical_low": 8.0,  "critical_high": 20.0}
+        }
+      },
+      "Neutrophils": {
+        "unit": "%",
+        "aliases": ["NEUT","Neutrophil %","Neutrophils %","Polymorphs","PMN","Granulocytes","Neutrophil Count %","Seg Neutrophils","Segs"],
+        "description": "First responder immune cells against bacterial infections",
+        "ranges": {
+          "infant":          {"low": 20.0, "high": 85.0, "critical_low": 10.0, "critical_high": 95.0},
+          "child":           {"low": 30.0, "high": 70.0, "critical_low": 10.0, "critical_high": 95.0},
+          "adult_male":      {"low": 40.0, "high": 75.0, "critical_low": 10.0, "critical_high": 95.0},
+          "geriatric_male":  {"low": 40.0, "high": 75.0, "critical_low": 10.0, "critical_high": 95.0},
+          "adult_female":    {"low": 40.0, "high": 75.0, "critical_low": 10.0, "critical_high": 95.0},
+          "geriatric_female":{"low": 40.0, "high": 75.0, "critical_low": 10.0, "critical_high": 95.0}
+        }
+      },
+      "Lymphocytes": {
+        "unit": "%",
+        "aliases": ["LYMPH","Lymphocyte %","Lymphocytes %","Lymph %","Lymph"],
+        "description": "Immune cells key to fighting viral infections",
+        "ranges": {
+          "infant":          {"low": 20.0, "high": 70.0, "critical_low": 5.0,  "critical_high": 90.0},
+          "child":           {"low": 25.0, "high": 60.0, "critical_low": 5.0,  "critical_high": 90.0},
+          "adult_male":      {"low": 20.0, "high": 45.0, "critical_low": 5.0,  "critical_high": 90.0},
+          "geriatric_male":  {"low": 20.0, "high": 45.0, "critical_low": 5.0,  "critical_high": 90.0},
+          "adult_female":    {"low": 20.0, "high": 45.0, "critical_low": 5.0,  "critical_high": 90.0},
+          "geriatric_female":{"low": 20.0, "high": 45.0, "critical_low": 5.0,  "critical_high": 90.0}
+        }
+      },
+      "Monocytes": {
+        "unit": "%",
+        "aliases": ["MONO","Monocyte %","Monocytes %","Mono %","Mono"],
+        "description": "White blood cells that mature into macrophages and fight infection",
+        "ranges": {
+          "infant":          {"low": 2.0,  "high": 12.0, "critical_low": 0.0,  "critical_high": 30.0},
+          "child":           {"low": 2.0,  "high": 10.0, "critical_low": 0.0,  "critical_high": 30.0},
+          "adult_male":      {"low": 2.0,  "high": 10.0, "critical_low": 0.0,  "critical_high": 30.0},
+          "geriatric_male":  {"low": 2.0,  "high": 10.0, "critical_low": 0.0,  "critical_high": 30.0},
+          "adult_female":    {"low": 2.0,  "high": 10.0, "critical_low": 0.0,  "critical_high": 30.0},
+          "geriatric_female":{"low": 2.0,  "high": 10.0, "critical_low": 0.0,  "critical_high": 30.0}
+        }
+      },
+      "Eosinophils": {
+        "unit": "%",
+        "aliases": ["EOS","Eosinophil %","Eosinophils %","Eos %","Eos"],
+        "description": "White blood cells involved in allergic reactions and parasitic infections",
+        "ranges": {
+          "infant":          {"low": 1.0,  "high": 7.0,  "critical_low": 0.0,  "critical_high": 30.0},
+          "child":           {"low": 1.0,  "high": 6.0,  "critical_low": 0.0,  "critical_high": 30.0},
+          "adult_male":      {"low": 1.0,  "high": 6.0,  "critical_low": 0.0,  "critical_high": 30.0},
+          "geriatric_male":  {"low": 1.0,  "high": 6.0,  "critical_low": 0.0,  "critical_high": 30.0},
+          "adult_female":    {"low": 1.0,  "high": 6.0,  "critical_low": 0.0,  "critical_high": 30.0},
+          "geriatric_female":{"low": 1.0,  "high": 6.0,  "critical_low": 0.0,  "critical_high": 30.0}
+        }
+      },
+      "Basophils": {
+        "unit": "%",
+        "aliases": ["BASO","Basophil %","Basophils %","Baso %"],
+        "description": "Rare white blood cells involved in allergic and inflammatory reactions",
+        "ranges": {
+          "infant":          {"low": 0.0,  "high": 1.0,  "critical_low": 0.0,  "critical_high": 10.0},
+          "child":           {"low": 0.0,  "high": 1.0,  "critical_low": 0.0,  "critical_high": 10.0},
+          "adult_male":      {"low": 0.0,  "high": 1.0,  "critical_low": 0.0,  "critical_high": 10.0},
+          "geriatric_male":  {"low": 0.0,  "high": 1.0,  "critical_low": 0.0,  "critical_high": 10.0},
+          "adult_female":    {"low": 0.0,  "high": 1.0,  "critical_low": 0.0,  "critical_high": 10.0},
+          "geriatric_female":{"low": 0.0,  "high": 1.0,  "critical_low": 0.0,  "critical_high": 10.0}
+        }
+      },
+      "ESR": {
+        "unit": "mm/hr",
+        "aliases": ["Erythrocyte Sedimentation Rate","Sed Rate","ESR (mm/hr)","Sedimentation Rate","Westergren ESR"],
+        "description": "Inflammation marker — rate at which red blood cells settle",
+        "ranges": {
+          "infant":          {"low": 0.0,  "high": 10.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "child":           {"low": 0.0,  "high": 10.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "adult_male":      {"low": 0.0,  "high": 15.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "geriatric_male":  {"low": 0.0,  "high": 20.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "adult_female":    {"low": 0.0,  "high": 20.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "geriatric_female":{"low": 0.0,  "high": 30.0, "critical_low": 0.0,  "critical_high": 100.0}
+        }
+      },
+      "MPV": {
+        "unit": "fL",
+        "aliases": ["Mean Platelet Volume","MPV (fL)"],
+        "description": "Average platelet size; elevated in platelet destruction",
+        "ranges": {
+          "infant":          {"low": 7.0,  "high": 13.0, "critical_low": 4.0,  "critical_high": 20.0},
+          "child":           {"low": 7.5,  "high": 12.5, "critical_low": 4.0,  "critical_high": 20.0},
+          "adult_male":      {"low": 7.5,  "high": 12.5, "critical_low": 4.0,  "critical_high": 20.0},
+          "geriatric_male":  {"low": 7.5,  "high": 12.5, "critical_low": 4.0,  "critical_high": 20.0},
+          "adult_female":    {"low": 7.5,  "high": 12.5, "critical_low": 4.0,  "critical_high": 20.0},
+          "geriatric_female":{"low": 7.5,  "high": 12.5, "critical_low": 4.0,  "critical_high": 20.0}
+        }
+      }
+    }
+  },
+  "LFT": {
+    "label": "Liver Function Tests",
+    "parameters": {
+      "ALT": {
+        "unit": "U/L",
+        "aliases": ["Alanine Aminotransferase","SGPT","Alanine Transaminase","ALT (SGPT)","Serum ALT"],
+        "description": "Liver enzyme; elevated in liver cell damage",
+        "ranges": {
+          "infant":          {"low": 5.0,  "high": 45.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "child":           {"low": 5.0,  "high": 40.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "adult_male":      {"low": 7.0,  "high": 56.0, "critical_low": 0.0,  "critical_high": 1000.0},
+          "geriatric_male":  {"low": 7.0,  "high": 56.0, "critical_low": 0.0,  "critical_high": 1000.0},
+          "adult_female":    {"low": 7.0,  "high": 45.0, "critical_low": 0.0,  "critical_high": 1000.0},
+          "geriatric_female":{"low": 7.0,  "high": 45.0, "critical_low": 0.0,  "critical_high": 1000.0}
+        }
+      },
+      "AST": {
+        "unit": "U/L",
+        "aliases": ["Aspartate Aminotransferase","SGOT","Aspartate Transaminase","AST (SGOT)","Serum AST"],
+        "description": "Enzyme found in liver and heart; elevated in liver or muscle damage",
+        "ranges": {
+          "infant":          {"low": 10.0, "high": 70.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "child":           {"low": 10.0, "high": 40.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "adult_male":      {"low": 10.0, "high": 40.0, "critical_low": 0.0,  "critical_high": 1000.0},
+          "geriatric_male":  {"low": 10.0, "high": 40.0, "critical_low": 0.0,  "critical_high": 1000.0},
+          "adult_female":    {"low": 10.0, "high": 35.0, "critical_low": 0.0,  "critical_high": 1000.0},
+          "geriatric_female":{"low": 10.0, "high": 35.0, "critical_low": 0.0,  "critical_high": 1000.0}
+        }
+      },
+      "ALP": {
+        "unit": "U/L",
+        "aliases": ["Alkaline Phosphatase","Alk Phos","ALP (U/L)","Serum ALP"],
+        "description": "Enzyme linked to liver, bile ducts, and bone",
+        "ranges": {
+          "infant":          {"low": 100.0,"high": 400.0,"critical_low": 0.0,  "critical_high": 1000.0},
+          "child":           {"low": 100.0,"high": 350.0,"critical_low": 0.0,  "critical_high": 1000.0},
+          "adult_male":      {"low": 44.0, "high": 147.0,"critical_low": 0.0,  "critical_high": 1000.0},
+          "geriatric_male":  {"low": 44.0, "high": 160.0,"critical_low": 0.0,  "critical_high": 1000.0},
+          "adult_female":    {"low": 44.0, "high": 147.0,"critical_low": 0.0,  "critical_high": 1000.0},
+          "geriatric_female":{"low": 44.0, "high": 160.0,"critical_low": 0.0,  "critical_high": 1000.0}
+        }
+      },
+      "GGT": {
+        "unit": "U/L",
+        "aliases": ["Gamma-Glutamyl Transferase","Gamma GT","GGT (U/L)","Gamma-GT"],
+        "description": "Liver enzyme; sensitive marker for alcohol use and bile duct disease",
+        "ranges": {
+          "infant":          {"low": 0.0,  "high": 130.0,"critical_low": 0.0,  "critical_high": 500.0},
+          "child":           {"low": 0.0,  "high": 30.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "adult_male":      {"low": 8.0,  "high": 61.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "geriatric_male":  {"low": 8.0,  "high": 68.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "adult_female":    {"low": 5.0,  "high": 36.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "geriatric_female":{"low": 5.0,  "high": 42.0, "critical_low": 0.0,  "critical_high": 500.0}
+        }
+      },
+      "Total Bilirubin": {
+        "unit": "mg/dL",
+        "aliases": ["T. Bilirubin","Total Bili","Bilirubin Total","T Bilirubin","Serum Bilirubin","Bilirubin (Total)"],
+        "description": "Waste product from red blood cell breakdown; elevated in liver disease",
+        "ranges": {
+          "infant":          {"low": 0.0,  "high": 12.0, "critical_low": 0.0,  "critical_high": 20.0},
+          "child":           {"low": 0.2,  "high": 1.0,  "critical_low": 0.0,  "critical_high": 15.0},
+          "adult_male":      {"low": 0.2,  "high": 1.2,  "critical_low": 0.0,  "critical_high": 15.0},
+          "geriatric_male":  {"low": 0.2,  "high": 1.2,  "critical_low": 0.0,  "critical_high": 15.0},
+          "adult_female":    {"low": 0.2,  "high": 1.0,  "critical_low": 0.0,  "critical_high": 15.0},
+          "geriatric_female":{"low": 0.2,  "high": 1.0,  "critical_low": 0.0,  "critical_high": 15.0}
+        }
+      },
+      "Direct Bilirubin": {
+        "unit": "mg/dL",
+        "aliases": ["D. Bilirubin","Conjugated Bilirubin","Direct Bili","Bilirubin Direct"],
+        "description": "Water-soluble bilirubin processed by the liver",
+        "ranges": {
+          "infant":          {"low": 0.0,  "high": 0.5,  "critical_low": 0.0,  "critical_high": 5.0},
+          "child":           {"low": 0.0,  "high": 0.3,  "critical_low": 0.0,  "critical_high": 5.0},
+          "adult_male":      {"low": 0.0,  "high": 0.3,  "critical_low": 0.0,  "critical_high": 5.0},
+          "geriatric_male":  {"low": 0.0,  "high": 0.3,  "critical_low": 0.0,  "critical_high": 5.0},
+          "adult_female":    {"low": 0.0,  "high": 0.3,  "critical_low": 0.0,  "critical_high": 5.0},
+          "geriatric_female":{"low": 0.0,  "high": 0.3,  "critical_low": 0.0,  "critical_high": 5.0}
+        }
+      },
+      "Total Protein": {
+        "unit": "g/dL",
+        "aliases": ["Serum Total Protein","T. Protein","Protein Total"],
+        "description": "Total albumin and globulin; reflects liver synthesis and nutritional status",
+        "ranges": {
+          "infant":          {"low": 4.5,  "high": 7.5,  "critical_low": 3.0,  "critical_high": 12.0},
+          "child":           {"low": 5.5,  "high": 8.0,  "critical_low": 3.0,  "critical_high": 12.0},
+          "adult_male":      {"low": 6.0,  "high": 8.3,  "critical_low": 3.0,  "critical_high": 12.0},
+          "geriatric_male":  {"low": 6.0,  "high": 8.0,  "critical_low": 3.0,  "critical_high": 12.0},
+          "adult_female":    {"low": 6.0,  "high": 8.3,  "critical_low": 3.0,  "critical_high": 12.0},
+          "geriatric_female":{"low": 6.0,  "high": 8.0,  "critical_low": 3.0,  "critical_high": 12.0}
+        }
+      },
+      "Albumin": {
+        "unit": "g/dL",
+        "aliases": ["Serum Albumin","S. Albumin","Alb"],
+        "description": "Main blood protein produced by the liver; low levels indicate liver or kidney disease",
+        "ranges": {
+          "infant":          {"low": 2.8,  "high": 4.8,  "critical_low": 1.5,  "critical_high": 6.0},
+          "child":           {"low": 3.5,  "high": 5.0,  "critical_low": 1.5,  "critical_high": 6.0},
+          "adult_male":      {"low": 3.5,  "high": 5.0,  "critical_low": 1.5,  "critical_high": 6.0},
+          "geriatric_male":  {"low": 3.2,  "high": 4.8,  "critical_low": 1.5,  "critical_high": 6.0},
+          "adult_female":    {"low": 3.5,  "high": 5.0,  "critical_low": 1.5,  "critical_high": 6.0},
+          "geriatric_female":{"low": 3.2,  "high": 4.8,  "critical_low": 1.5,  "critical_high": 6.0}
+        }
+      }
+    }
+  },
+  "KFT": {
+    "label": "Kidney Function Tests",
+    "parameters": {
+      "Creatinine": {
+        "unit": "mg/dL",
+        "aliases": ["Serum Creatinine","S. Creatinine","Creat","Blood Creatinine","Creatinine (Serum)"],
+        "description": "Waste product filtered by kidneys; elevated when kidneys are impaired",
+        "ranges": {
+          "infant":          {"low": 0.2,  "high": 0.6,  "critical_low": 0.0,  "critical_high": 5.0},
+          "child":           {"low": 0.3,  "high": 0.7,  "critical_low": 0.0,  "critical_high": 8.0},
+          "adult_male":      {"low": 0.7,  "high": 1.3,  "critical_low": 0.0,  "critical_high": 10.0},
+          "geriatric_male":  {"low": 0.7,  "high": 1.3,  "critical_low": 0.0,  "critical_high": 10.0},
+          "adult_female":    {"low": 0.5,  "high": 1.1,  "critical_low": 0.0,  "critical_high": 10.0},
+          "geriatric_female":{"low": 0.5,  "high": 1.1,  "critical_low": 0.0,  "critical_high": 10.0}
+        }
+      },
+      "BUN": {
+        "unit": "mg/dL",
+        "aliases": ["Blood Urea Nitrogen","Urea Nitrogen","BUN (mg/dL)","Serum Urea Nitrogen"],
+        "description": "Waste product from protein metabolism; elevated in kidney dysfunction",
+        "ranges": {
+          "infant":          {"low": 3.0,  "high": 12.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "child":           {"low": 5.0,  "high": 18.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "adult_male":      {"low": 7.0,  "high": 20.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "geriatric_male":  {"low": 8.0,  "high": 23.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "adult_female":    {"low": 7.0,  "high": 20.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "geriatric_female":{"low": 8.0,  "high": 23.0, "critical_low": 0.0,  "critical_high": 100.0}
+        }
+      },
+      "Uric Acid": {
+        "unit": "mg/dL",
+        "aliases": ["Serum Uric Acid","S. Uric Acid","Urate","Blood Uric Acid"],
+        "description": "Waste product from purine metabolism; elevated in gout and kidney disease",
+        "ranges": {
+          "infant":          {"low": 1.5,  "high": 5.0,  "critical_low": 0.0,  "critical_high": 15.0},
+          "child":           {"low": 2.0,  "high": 5.5,  "critical_low": 0.0,  "critical_high": 15.0},
+          "adult_male":      {"low": 3.5,  "high": 7.2,  "critical_low": 0.0,  "critical_high": 15.0},
+          "geriatric_male":  {"low": 3.5,  "high": 7.5,  "critical_low": 0.0,  "critical_high": 15.0},
+          "adult_female":    {"low": 2.6,  "high": 6.0,  "critical_low": 0.0,  "critical_high": 15.0},
+          "geriatric_female":{"low": 2.6,  "high": 6.5,  "critical_low": 0.0,  "critical_high": 15.0}
+        }
+      },
+      "eGFR": {
+        "unit": "mL/min/1.73m\u00b2",
+        "aliases": ["Estimated GFR","Glomerular Filtration Rate","GFR","Estimated Glomerular Filtration Rate"],
+        "description": "Estimated kidney filtration rate; below 60 indicates chronic kidney disease",
+        "ranges": {
+          "infant":          {"low": 30.0, "high": 150.0,"critical_low": 15.0, "critical_high": 200.0},
+          "child":           {"low": 70.0, "high": 160.0,"critical_low": 15.0, "critical_high": 200.0},
+          "adult_male":      {"low": 60.0, "high": 120.0,"critical_low": 15.0, "critical_high": 200.0},
+          "geriatric_male":  {"low": 45.0, "high": 105.0,"critical_low": 15.0, "critical_high": 200.0},
+          "adult_female":    {"low": 60.0, "high": 120.0,"critical_low": 15.0, "critical_high": 200.0},
+          "geriatric_female":{"low": 45.0, "high": 105.0,"critical_low": 15.0, "critical_high": 200.0}
+        }
+      },
+      "Sodium": {
+        "unit": "mEq/L",
+        "aliases": ["Serum Sodium","S. Sodium","Na","Na+","Blood Sodium"],
+        "description": "Electrolyte regulating fluid balance and nerve function",
+        "ranges": {
+          "infant":          {"low": 133.0,"high": 146.0,"critical_low": 120.0,"critical_high": 160.0},
+          "child":           {"low": 135.0,"high": 145.0,"critical_low": 120.0,"critical_high": 160.0},
+          "adult_male":      {"low": 136.0,"high": 145.0,"critical_low": 120.0,"critical_high": 160.0},
+          "geriatric_male":  {"low": 136.0,"high": 145.0,"critical_low": 120.0,"critical_high": 160.0},
+          "adult_female":    {"low": 136.0,"high": 145.0,"critical_low": 120.0,"critical_high": 160.0},
+          "geriatric_female":{"low": 136.0,"high": 145.0,"critical_low": 120.0,"critical_high": 160.0}
+        }
+      },
+      "Potassium": {
+        "unit": "mEq/L",
+        "aliases": ["Serum Potassium","S. Potassium","K","K+","Blood Potassium"],
+        "description": "Electrolyte critical for heart and muscle function",
+        "ranges": {
+          "infant":          {"low": 3.7,  "high": 5.9,  "critical_low": 2.5,  "critical_high": 7.0},
+          "child":           {"low": 3.5,  "high": 5.5,  "critical_low": 2.5,  "critical_high": 7.0},
+          "adult_male":      {"low": 3.5,  "high": 5.0,  "critical_low": 2.5,  "critical_high": 6.5},
+          "geriatric_male":  {"low": 3.5,  "high": 5.0,  "critical_low": 2.5,  "critical_high": 6.5},
+          "adult_female":    {"low": 3.5,  "high": 5.0,  "critical_low": 2.5,  "critical_high": 6.5},
+          "geriatric_female":{"low": 3.5,  "high": 5.0,  "critical_low": 2.5,  "critical_high": 6.5}
+        }
+      },
+      "Calcium": {
+        "unit": "mg/dL",
+        "aliases": ["Serum Calcium","S. Calcium","Ca","Ca2+","Blood Calcium","Total Calcium"],
+        "description": "Mineral essential for bones, nerve signaling, and muscle contraction",
+        "ranges": {
+          "infant":          {"low": 7.6,  "high": 10.8, "critical_low": 6.0,  "critical_high": 14.0},
+          "child":           {"low": 8.4,  "high": 10.7, "critical_low": 6.0,  "critical_high": 14.0},
+          "adult_male":      {"low": 8.5,  "high": 10.5, "critical_low": 6.0,  "critical_high": 14.0},
+          "geriatric_male":  {"low": 8.5,  "high": 10.5, "critical_low": 6.0,  "critical_high": 14.0},
+          "adult_female":    {"low": 8.5,  "high": 10.5, "critical_low": 6.0,  "critical_high": 14.0},
+          "geriatric_female":{"low": 8.5,  "high": 10.5, "critical_low": 6.0,  "critical_high": 14.0}
+        }
+      }
+    }
+  },
+  "LIPID": {
+    "label": "Lipid Profile",
+    "parameters": {
+      "Total Cholesterol": {
+        "unit": "mg/dL",
+        "aliases": ["Cholesterol","Serum Cholesterol","Total Cholesterol (mg/dL)","Cholesterol Total","T. Cholesterol"],
+        "description": "Total blood fat; high levels increase cardiovascular risk",
+        "ranges": {
+          "infant":          {"low": 0.0,  "high": 170.0,"critical_low": 0.0,  "critical_high": 300.0},
+          "child":           {"low": 0.0,  "high": 170.0,"critical_low": 0.0,  "critical_high": 300.0},
+          "adult_male":      {"low": 0.0,  "high": 200.0,"critical_low": 0.0,  "critical_high": 400.0},
+          "geriatric_male":  {"low": 0.0,  "high": 200.0,"critical_low": 0.0,  "critical_high": 400.0},
+          "adult_female":    {"low": 0.0,  "high": 200.0,"critical_low": 0.0,  "critical_high": 400.0},
+          "geriatric_female":{"low": 0.0,  "high": 200.0,"critical_low": 0.0,  "critical_high": 400.0}
+        }
+      },
+      "LDL Cholesterol": {
+        "unit": "mg/dL",
+        "aliases": ["LDL","Low Density Lipoprotein","LDL-C","LDL Chol","Bad Cholesterol"],
+        "description": "Bad cholesterol; high levels deposit in arteries increasing heart disease risk",
+        "ranges": {
+          "infant":          {"low": 0.0,  "high": 110.0,"critical_low": 0.0,  "critical_high": 250.0},
+          "child":           {"low": 0.0,  "high": 110.0,"critical_low": 0.0,  "critical_high": 250.0},
+          "adult_male":      {"low": 0.0,  "high": 130.0,"critical_low": 0.0,  "critical_high": 300.0},
+          "geriatric_male":  {"low": 0.0,  "high": 130.0,"critical_low": 0.0,  "critical_high": 300.0},
+          "adult_female":    {"low": 0.0,  "high": 130.0,"critical_low": 0.0,  "critical_high": 300.0},
+          "geriatric_female":{"low": 0.0,  "high": 130.0,"critical_low": 0.0,  "critical_high": 300.0}
+        }
+      },
+      "HDL Cholesterol": {
+        "unit": "mg/dL",
+        "aliases": ["HDL","High Density Lipoprotein","HDL-C","HDL Chol","Good Cholesterol"],
+        "description": "Good cholesterol; low levels increase cardiovascular risk",
+        "ranges": {
+          "infant":          {"low": 30.0, "high": 999.0,"critical_low": 0.0,  "critical_high": 999.0},
+          "child":           {"low": 40.0, "high": 999.0,"critical_low": 0.0,  "critical_high": 999.0},
+          "adult_male":      {"low": 40.0, "high": 999.0,"critical_low": 25.0, "critical_high": 999.0},
+          "geriatric_male":  {"low": 40.0, "high": 999.0,"critical_low": 25.0, "critical_high": 999.0},
+          "adult_female":    {"low": 50.0, "high": 999.0,"critical_low": 25.0, "critical_high": 999.0},
+          "geriatric_female":{"low": 50.0, "high": 999.0,"critical_low": 25.0, "critical_high": 999.0}
+        }
+      },
+      "Triglycerides": {
+        "unit": "mg/dL",
+        "aliases": ["TG","Trig","Serum Triglycerides","Triglyceride Level","TGs"],
+        "description": "Blood fats stored from excess calories; elevated in metabolic syndrome",
+        "ranges": {
+          "infant":          {"low": 0.0,  "high": 100.0,"critical_low": 0.0,  "critical_high": 500.0},
+          "child":           {"low": 0.0,  "high": 100.0,"critical_low": 0.0,  "critical_high": 500.0},
+          "adult_male":      {"low": 0.0,  "high": 150.0,"critical_low": 0.0,  "critical_high": 1000.0},
+          "geriatric_male":  {"low": 0.0,  "high": 150.0,"critical_low": 0.0,  "critical_high": 1000.0},
+          "adult_female":    {"low": 0.0,  "high": 150.0,"critical_low": 0.0,  "critical_high": 1000.0},
+          "geriatric_female":{"low": 0.0,  "high": 150.0,"critical_low": 0.0,  "critical_high": 1000.0}
+        }
+      },
+      "VLDL Cholesterol": {
+        "unit": "mg/dL",
+        "aliases": ["VLDL","Very Low Density Lipoprotein","VLDL-C","VLDL Chol"],
+        "description": "Carries triglycerides in blood; elevated in metabolic disorders",
+        "ranges": {
+          "infant":          {"low": 0.0,  "high": 20.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "child":           {"low": 0.0,  "high": 20.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "adult_male":      {"low": 2.0,  "high": 30.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "geriatric_male":  {"low": 2.0,  "high": 30.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "adult_female":    {"low": 2.0,  "high": 30.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "geriatric_female":{"low": 2.0,  "high": 30.0, "critical_low": 0.0,  "critical_high": 100.0}
+        }
+      }
+    }
+  },
+  "TFT": {
+    "label": "Thyroid Function Tests",
+    "parameters": {
+      "TSH": {
+        "unit": "\u00b5IU/mL",
+        "aliases": ["Thyroid Stimulating Hormone","Thyrotropin","TSH Level","Serum TSH","TSH (uIU/mL)"],
+        "description": "Pituitary hormone that controls thyroid; elevated in hypothyroidism",
+        "ranges": {
+          "infant":          {"low": 0.7,  "high": 15.0, "critical_low": 0.0,  "critical_high": 25.0},
+          "child":           {"low": 0.7,  "high": 5.7,  "critical_low": 0.0,  "critical_high": 15.0},
+          "adult_male":      {"low": 0.4,  "high": 4.0,  "critical_low": 0.0,  "critical_high": 10.0},
+          "geriatric_male":  {"low": 0.4,  "high": 5.5,  "critical_low": 0.0,  "critical_high": 10.0},
+          "adult_female":    {"low": 0.4,  "high": 4.0,  "critical_low": 0.0,  "critical_high": 10.0},
+          "geriatric_female":{"low": 0.4,  "high": 5.5,  "critical_low": 0.0,  "critical_high": 10.0}
+        }
+      },
+      "Free T3": {
+        "unit": "pg/mL",
+        "aliases": ["FT3","Free Triiodothyronine","Triiodothyronine Free","T3 Free","fT3"],
+        "description": "Active thyroid hormone; low in hypothyroidism, high in hyperthyroidism",
+        "ranges": {
+          "infant":          {"low": 1.4,  "high": 5.5,  "critical_low": 0.5,  "critical_high": 10.0},
+          "child":           {"low": 2.0,  "high": 5.5,  "critical_low": 0.5,  "critical_high": 10.0},
+          "adult_male":      {"low": 2.3,  "high": 4.2,  "critical_low": 0.5,  "critical_high": 10.0},
+          "geriatric_male":  {"low": 2.0,  "high": 4.0,  "critical_low": 0.5,  "critical_high": 10.0},
+          "adult_female":    {"low": 2.3,  "high": 4.2,  "critical_low": 0.5,  "critical_high": 10.0},
+          "geriatric_female":{"low": 2.0,  "high": 4.0,  "critical_low": 0.5,  "critical_high": 10.0}
+        }
+      },
+      "Free T4": {
+        "unit": "ng/dL",
+        "aliases": ["FT4","Free Thyroxine","Thyroxine Free","T4 Free","fT4"],
+        "description": "Thyroid storage hormone converted to T3; reflects thyroid output",
+        "ranges": {
+          "infant":          {"low": 0.8,  "high": 2.2,  "critical_low": 0.3,  "critical_high": 5.0},
+          "child":           {"low": 0.8,  "high": 2.0,  "critical_low": 0.3,  "critical_high": 5.0},
+          "adult_male":      {"low": 0.8,  "high": 1.8,  "critical_low": 0.3,  "critical_high": 5.0},
+          "geriatric_male":  {"low": 0.7,  "high": 1.6,  "critical_low": 0.3,  "critical_high": 5.0},
+          "adult_female":    {"low": 0.8,  "high": 1.8,  "critical_low": 0.3,  "critical_high": 5.0},
+          "geriatric_female":{"low": 0.7,  "high": 1.6,  "critical_low": 0.3,  "critical_high": 5.0}
+        }
+      }
+    }
+  },
+  "GLUCOSE": {
+    "label": "Blood Glucose",
+    "parameters": {
+      "Fasting Glucose": {
+        "unit": "mg/dL",
+        "aliases": ["FBS","Fasting Blood Sugar","Fasting Blood Glucose","Blood Glucose Fasting","Glucose Fasting","FBG","Fasting Plasma Glucose"],
+        "description": "Blood sugar after fasting; elevated in diabetes and prediabetes",
+        "ranges": {
+          "infant":          {"low": 40.0, "high": 100.0,"critical_low": 30.0, "critical_high": 300.0},
+          "child":           {"low": 60.0, "high": 100.0,"critical_low": 40.0, "critical_high": 300.0},
+          "adult_male":      {"low": 70.0, "high": 100.0,"critical_low": 50.0, "critical_high": 500.0},
+          "geriatric_male":  {"low": 70.0, "high": 110.0,"critical_low": 50.0, "critical_high": 500.0},
+          "adult_female":    {"low": 70.0, "high": 100.0,"critical_low": 50.0, "critical_high": 500.0},
+          "geriatric_female":{"low": 70.0, "high": 110.0,"critical_low": 50.0, "critical_high": 500.0}
+        }
+      },
+      "Random Glucose": {
+        "unit": "mg/dL",
+        "aliases": ["RBS","Random Blood Sugar","Random Blood Glucose","Blood Glucose Random","Glucose Random"],
+        "description": "Blood sugar at any time; used for quick diabetes screening",
+        "ranges": {
+          "infant":          {"low": 50.0, "high": 140.0,"critical_low": 30.0, "critical_high": 400.0},
+          "child":           {"low": 60.0, "high": 140.0,"critical_low": 40.0, "critical_high": 400.0},
+          "adult_male":      {"low": 70.0, "high": 140.0,"critical_low": 50.0, "critical_high": 600.0},
+          "geriatric_male":  {"low": 70.0, "high": 160.0,"critical_low": 50.0, "critical_high": 600.0},
+          "adult_female":    {"low": 70.0, "high": 140.0,"critical_low": 50.0, "critical_high": 600.0},
+          "geriatric_female":{"low": 70.0, "high": 160.0,"critical_low": 50.0, "critical_high": 600.0}
+        }
+      },
+      "HbA1c": {
+        "unit": "%",
+        "aliases": ["Hemoglobin A1c","Glycated Hemoglobin","A1C","HbA1c (%)","Glycosylated Hemoglobin","GHb"],
+        "description": "3-month average blood sugar; key diagnostic marker for diabetes",
+        "ranges": {
+          "infant":          {"low": 4.0,  "high": 5.7,  "critical_low": 2.0,  "critical_high": 15.0},
+          "child":           {"low": 4.0,  "high": 5.7,  "critical_low": 2.0,  "critical_high": 15.0},
+          "adult_male":      {"low": 4.0,  "high": 5.7,  "critical_low": 2.0,  "critical_high": 15.0},
+          "geriatric_male":  {"low": 4.0,  "high": 6.5,  "critical_low": 2.0,  "critical_high": 15.0},
+          "adult_female":    {"low": 4.0,  "high": 5.7,  "critical_low": 2.0,  "critical_high": 15.0},
+          "geriatric_female":{"low": 4.0,  "high": 6.5,  "critical_low": 2.0,  "critical_high": 15.0}
+        }
+      },
+      "Insulin": {
+        "unit": "\u00b5IU/mL",
+        "aliases": ["Serum Insulin","Fasting Insulin","Insulin Level"],
+        "description": "Hormone regulating blood sugar; elevated in insulin resistance",
+        "ranges": {
+          "infant":          {"low": 2.0,  "high": 13.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "child":           {"low": 2.0,  "high": 13.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "adult_male":      {"low": 2.6,  "high": 24.9, "critical_low": 0.0,  "critical_high": 100.0},
+          "geriatric_male":  {"low": 2.6,  "high": 24.9, "critical_low": 0.0,  "critical_high": 100.0},
+          "adult_female":    {"low": 2.6,  "high": 24.9, "critical_low": 0.0,  "critical_high": 100.0},
+          "geriatric_female":{"low": 2.6,  "high": 24.9, "critical_low": 0.0,  "critical_high": 100.0}
+        }
+      }
+    }
+  },
+  "HORMONE": {
+    "label": "Hormonal Panel",
+    "parameters": {
+      "Testosterone": {
+        "unit": "ng/dL",
+        "aliases": ["Serum Testosterone","Total Testosterone","T Level","Testosterone Total"],
+        "description": "Primary male sex hormone; regulates muscle, bone, and libido",
+        "ranges": {
+          "infant":          {"low": 0.0,  "high": 20.0, "critical_low": 0.0,  "critical_high": 200.0},
+          "child":           {"low": 0.0,  "high": 50.0, "critical_low": 0.0,  "critical_high": 200.0},
+          "adult_male":      {"low": 300.0,"high": 1000.0,"critical_low": 50.0,"critical_high": 1500.0},
+          "geriatric_male":  {"low": 200.0,"high": 800.0,"critical_low": 50.0,"critical_high": 1500.0},
+          "adult_female":    {"low": 15.0, "high": 70.0, "critical_low": 0.0,  "critical_high": 200.0},
+          "geriatric_female":{"low": 10.0, "high": 60.0, "critical_low": 0.0,  "critical_high": 200.0}
+        }
+      },
+      "Estradiol": {
+        "unit": "pg/mL",
+        "aliases": ["E2","Oestradiol","Serum Estradiol","Estrogen"],
+        "description": "Primary female sex hormone; regulates reproductive cycles and bone health",
+        "ranges": {
+          "infant":          {"low": 0.0,  "high": 20.0, "critical_low": 0.0,  "critical_high": 200.0},
+          "child":           {"low": 0.0,  "high": 30.0, "critical_low": 0.0,  "critical_high": 200.0},
+          "adult_male":      {"low": 10.0, "high": 40.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "geriatric_male":  {"low": 10.0, "high": 40.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "adult_female":    {"low": 30.0, "high": 400.0,"critical_low": 0.0,  "critical_high": 5000.0},
+          "geriatric_female":{"low": 0.0,  "high": 30.0, "critical_low": 0.0,  "critical_high": 500.0}
+        }
+      },
+      "FSH": {
+        "unit": "mIU/mL",
+        "aliases": ["Follicle Stimulating Hormone","Serum FSH","FSH Level"],
+        "description": "Hormone that stimulates reproductive function; used in fertility assessment",
+        "ranges": {
+          "infant":          {"low": 0.1,  "high": 5.0,  "critical_low": 0.0,  "critical_high": 50.0},
+          "child":           {"low": 0.1,  "high": 5.0,  "critical_low": 0.0,  "critical_high": 50.0},
+          "adult_male":      {"low": 1.5,  "high": 12.4, "critical_low": 0.0,  "critical_high": 50.0},
+          "geriatric_male":  {"low": 1.5,  "high": 12.4, "critical_low": 0.0,  "critical_high": 50.0},
+          "adult_female":    {"low": 3.0,  "high": 10.0, "critical_low": 0.0,  "critical_high": 200.0},
+          "geriatric_female":{"low": 25.0, "high": 135.0,"critical_low": 0.0,  "critical_high": 200.0}
+        }
+      },
+      "LH": {
+        "unit": "mIU/mL",
+        "aliases": ["Luteinizing Hormone","Serum LH","LH Level"],
+        "description": "Hormone that triggers ovulation in women and testosterone production in men",
+        "ranges": {
+          "infant":          {"low": 0.1,  "high": 5.0,  "critical_low": 0.0,  "critical_high": 50.0},
+          "child":           {"low": 0.1,  "high": 5.0,  "critical_low": 0.0,  "critical_high": 50.0},
+          "adult_male":      {"low": 1.7,  "high": 8.6,  "critical_low": 0.0,  "critical_high": 50.0},
+          "geriatric_male":  {"low": 1.7,  "high": 8.6,  "critical_low": 0.0,  "critical_high": 50.0},
+          "adult_female":    {"low": 2.0,  "high": 15.0, "critical_low": 0.0,  "critical_high": 200.0},
+          "geriatric_female":{"low": 10.0, "high": 65.0, "critical_low": 0.0,  "critical_high": 200.0}
+        }
+      },
+      "Prolactin": {
+        "unit": "ng/mL",
+        "aliases": ["Serum Prolactin","PRL","Prolactin Level"],
+        "description": "Hormone that stimulates milk production; elevated levels indicate pituitary issues",
+        "ranges": {
+          "infant":          {"low": 2.0,  "high": 25.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "child":           {"low": 2.0,  "high": 20.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "adult_male":      {"low": 2.0,  "high": 18.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "geriatric_male":  {"low": 2.0,  "high": 18.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "adult_female":    {"low": 2.0,  "high": 29.0, "critical_low": 0.0,  "critical_high": 500.0},
+          "geriatric_female":{"low": 2.0,  "high": 24.0, "critical_low": 0.0,  "critical_high": 500.0}
+        }
+      },
+      "Cortisol": {
+        "unit": "\u00b5g/dL",
+        "aliases": ["Serum Cortisol","Morning Cortisol","Cortisol (AM)","Cortisol Level","Stress Hormone"],
+        "description": "Stress hormone produced by adrenal glands; regulates metabolism and immune response",
+        "ranges": {
+          "infant":          {"low": 2.0,  "high": 20.0, "critical_low": 1.0,  "critical_high": 60.0},
+          "child":           {"low": 3.0,  "high": 21.0, "critical_low": 1.0,  "critical_high": 60.0},
+          "adult_male":      {"low": 6.2,  "high": 19.4, "critical_low": 1.0,  "critical_high": 60.0},
+          "geriatric_male":  {"low": 6.2,  "high": 19.4, "critical_low": 1.0,  "critical_high": 60.0},
+          "adult_female":    {"low": 6.2,  "high": 19.4, "critical_low": 1.0,  "critical_high": 60.0},
+          "geriatric_female":{"low": 6.2,  "high": 19.4, "critical_low": 1.0,  "critical_high": 60.0}
+        }
+      },
+      "DHEA-S": {
+        "unit": "\u00b5g/dL",
+        "aliases": ["DHEAS","Dehydroepiandrosterone Sulfate","DHEA Sulfate","Serum DHEA-S"],
+        "description": "Adrenal androgen; used to assess adrenal function and polycystic ovary syndrome",
+        "ranges": {
+          "infant":          {"low": 0.0,  "high": 50.0, "critical_low": 0.0,  "critical_high": 1000.0},
+          "child":           {"low": 10.0, "high": 100.0,"critical_low": 0.0,  "critical_high": 1000.0},
+          "adult_male":      {"low": 80.0, "high": 560.0,"critical_low": 10.0, "critical_high": 1000.0},
+          "geriatric_male":  {"low": 30.0, "high": 300.0,"critical_low": 10.0, "critical_high": 1000.0},
+          "adult_female":    {"low": 35.0, "high": 430.0,"critical_low": 10.0, "critical_high": 1000.0},
+          "geriatric_female":{"low": 20.0, "high": 200.0,"critical_low": 10.0, "critical_high": 1000.0}
+        }
+      }
+    }
+  },
+  "VITAMIN": {
+    "label": "Vitamins & Minerals",
+    "parameters": {
+      "Vitamin D": {
+        "unit": "ng/mL",
+        "aliases": ["25-OH Vitamin D","Vitamin D3","25-Hydroxyvitamin D","25(OH)D","Calcidiol","Vitamin D Total","Vit D"],
+        "description": "Vitamin essential for bone health, immunity, and muscle function",
+        "ranges": {
+          "infant":          {"low": 20.0, "high": 100.0,"critical_low": 8.0,  "critical_high": 150.0},
+          "child":           {"low": 20.0, "high": 100.0,"critical_low": 8.0,  "critical_high": 150.0},
+          "adult_male":      {"low": 30.0, "high": 100.0,"critical_low": 10.0, "critical_high": 150.0},
+          "geriatric_male":  {"low": 30.0, "high": 100.0,"critical_low": 10.0, "critical_high": 150.0},
+          "adult_female":    {"low": 30.0, "high": 100.0,"critical_low": 10.0, "critical_high": 150.0},
+          "geriatric_female":{"low": 30.0, "high": 100.0,"critical_low": 10.0, "critical_high": 150.0}
+        }
+      },
+      "Vitamin B12": {
+        "unit": "pg/mL",
+        "aliases": ["B12","Cyanocobalamin","Cobalamin","Serum B12","Serum Vitamin B12","Vit B12"],
+        "description": "Vitamin essential for nerve function and red blood cell formation",
+        "ranges": {
+          "infant":          {"low": 160.0,"high": 900.0,"critical_low": 80.0, "critical_high": 2000.0},
+          "child":           {"low": 200.0,"high": 900.0,"critical_low": 100.0,"critical_high": 2000.0},
+          "adult_male":      {"low": 200.0,"high": 900.0,"critical_low": 100.0,"critical_high": 2000.0},
+          "geriatric_male":  {"low": 200.0,"high": 900.0,"critical_low": 100.0,"critical_high": 2000.0},
+          "adult_female":    {"low": 200.0,"high": 900.0,"critical_low": 100.0,"critical_high": 2000.0},
+          "geriatric_female":{"low": 200.0,"high": 900.0,"critical_low": 100.0,"critical_high": 2000.0}
+        }
+      },
+      "Folate": {
+        "unit": "ng/mL",
+        "aliases": ["Folic Acid","Serum Folate","Vitamin B9","Serum Folic Acid","Folate (Serum)"],
+        "description": "B vitamin essential for cell division and prevention of neural tube defects",
+        "ranges": {
+          "infant":          {"low": 2.7,  "high": 17.0, "critical_low": 1.0,  "critical_high": 50.0},
+          "child":           {"low": 2.7,  "high": 17.0, "critical_low": 1.0,  "critical_high": 50.0},
+          "adult_male":      {"low": 2.7,  "high": 17.0, "critical_low": 1.0,  "critical_high": 50.0},
+          "geriatric_male":  {"low": 2.7,  "high": 17.0, "critical_low": 1.0,  "critical_high": 50.0},
+          "adult_female":    {"low": 2.7,  "high": 17.0, "critical_low": 1.0,  "critical_high": 50.0},
+          "geriatric_female":{"low": 2.7,  "high": 17.0, "critical_low": 1.0,  "critical_high": 50.0}
+        }
+      },
+      "Magnesium": {
+        "unit": "mg/dL",
+        "aliases": ["Serum Magnesium","S. Magnesium","Mg","Mg2+","Blood Magnesium"],
+        "description": "Mineral involved in over 300 enzyme reactions including muscle and nerve function",
+        "ranges": {
+          "infant":          {"low": 1.5,  "high": 2.3,  "critical_low": 1.0,  "critical_high": 4.0},
+          "child":           {"low": 1.7,  "high": 2.4,  "critical_low": 1.0,  "critical_high": 4.0},
+          "adult_male":      {"low": 1.7,  "high": 2.4,  "critical_low": 1.0,  "critical_high": 4.0},
+          "geriatric_male":  {"low": 1.7,  "high": 2.4,  "critical_low": 1.0,  "critical_high": 4.0},
+          "adult_female":    {"low": 1.7,  "high": 2.4,  "critical_low": 1.0,  "critical_high": 4.0},
+          "geriatric_female":{"low": 1.7,  "high": 2.4,  "critical_low": 1.0,  "critical_high": 4.0}
+        }
+      },
+      "Zinc": {
+        "unit": "\u00b5g/dL",
+        "aliases": ["Serum Zinc","S. Zinc","Blood Zinc","Zinc Level"],
+        "description": "Mineral essential for immune function, wound healing, and growth",
+        "ranges": {
+          "infant":          {"low": 60.0, "high": 120.0,"critical_low": 20.0, "critical_high": 200.0},
+          "child":           {"low": 65.0, "high": 110.0,"critical_low": 20.0, "critical_high": 200.0},
+          "adult_male":      {"low": 70.0, "high": 120.0,"critical_low": 20.0, "critical_high": 200.0},
+          "geriatric_male":  {"low": 70.0, "high": 120.0,"critical_low": 20.0, "critical_high": 200.0},
+          "adult_female":    {"low": 70.0, "high": 120.0,"critical_low": 20.0, "critical_high": 200.0},
+          "geriatric_female":{"low": 70.0, "high": 120.0,"critical_low": 20.0, "critical_high": 200.0}
+        }
+      },
+      "Iron": {
+        "unit": "\u00b5g/dL",
+        "aliases": ["Serum Iron","S. Iron","Fe","Blood Iron","Serum Fe"],
+        "description": "Mineral required for hemoglobin synthesis and oxygen transport",
+        "ranges": {
+          "infant":          {"low": 40.0, "high": 100.0,"critical_low": 20.0, "critical_high": 300.0},
+          "child":           {"low": 50.0, "high": 120.0,"critical_low": 20.0, "critical_high": 300.0},
+          "adult_male":      {"low": 60.0, "high": 170.0,"critical_low": 20.0, "critical_high": 400.0},
+          "geriatric_male":  {"low": 60.0, "high": 170.0,"critical_low": 20.0, "critical_high": 400.0},
+          "adult_female":    {"low": 50.0, "high": 150.0,"critical_low": 20.0, "critical_high": 400.0},
+          "geriatric_female":{"low": 50.0, "high": 150.0,"critical_low": 20.0, "critical_high": 400.0}
+        }
+      },
+      "Ferritin": {
+        "unit": "ng/mL",
+        "aliases": ["Serum Ferritin","S. Ferritin","Ferritin Level","Blood Ferritin"],
+        "description": "Iron storage protein; low levels confirm iron deficiency, high levels suggest inflammation",
+        "ranges": {
+          "infant":          {"low": 20.0, "high": 200.0,"critical_low": 5.0,  "critical_high": 1000.0},
+          "child":           {"low": 10.0, "high": 140.0,"critical_low": 5.0,  "critical_high": 1000.0},
+          "adult_male":      {"low": 24.0, "high": 336.0,"critical_low": 5.0,  "critical_high": 1000.0},
+          "geriatric_male":  {"low": 24.0, "high": 336.0,"critical_low": 5.0,  "critical_high": 1000.0},
+          "adult_female":    {"low": 11.0, "high": 307.0,"critical_low": 5.0,  "critical_high": 1000.0},
+          "geriatric_female":{"low": 11.0, "high": 307.0,"critical_low": 5.0,  "critical_high": 1000.0}
+        }
+      },
+      "TIBC": {
+        "unit": "\u00b5g/dL",
+        "aliases": ["Total Iron Binding Capacity","Serum TIBC","Iron Binding Capacity"],
+        "description": "Measures blood's capacity to carry iron; elevated in iron deficiency",
+        "ranges": {
+          "infant":          {"low": 100.0,"high": 400.0,"critical_low": 50.0, "critical_high": 600.0},
+          "child":           {"low": 250.0,"high": 400.0,"critical_low": 50.0, "critical_high": 600.0},
+          "adult_male":      {"low": 250.0,"high": 370.0,"critical_low": 50.0, "critical_high": 600.0},
+          "geriatric_male":  {"low": 250.0,"high": 370.0,"critical_low": 50.0, "critical_high": 600.0},
+          "adult_female":    {"low": 250.0,"high": 370.0,"critical_low": 50.0, "critical_high": 600.0},
+          "geriatric_female":{"low": 250.0,"high": 370.0,"critical_low": 50.0, "critical_high": 600.0}
+        }
+      }
+    }
+  },
+  "COAGULATION": {
+    "label": "Coagulation Profile",
+    "parameters": {
+      "PT": {
+        "unit": "seconds",
+        "aliases": ["Prothrombin Time","PT (seconds)","Protime","PT/INR"],
+        "description": "Measures time for blood to clot via the extrinsic pathway",
+        "ranges": {
+          "infant":          {"low": 11.0, "high": 16.0, "critical_low": 0.0,  "critical_high": 60.0},
+          "child":           {"low": 11.0, "high": 14.0, "critical_low": 0.0,  "critical_high": 60.0},
+          "adult_male":      {"low": 11.0, "high": 13.5, "critical_low": 0.0,  "critical_high": 60.0},
+          "geriatric_male":  {"low": 11.0, "high": 13.5, "critical_low": 0.0,  "critical_high": 60.0},
+          "adult_female":    {"low": 11.0, "high": 13.5, "critical_low": 0.0,  "critical_high": 60.0},
+          "geriatric_female":{"low": 11.0, "high": 13.5, "critical_low": 0.0,  "critical_high": 60.0}
+        }
+      },
+      "INR": {
+        "unit": "",
+        "aliases": ["International Normalized Ratio","PT-INR","INR (PT)"],
+        "description": "Standardised measure of blood clotting time; elevated in bleeding disorders or anticoagulation",
+        "ranges": {
+          "infant":          {"low": 0.8,  "high": 1.3,  "critical_low": 0.0,  "critical_high": 5.0},
+          "child":           {"low": 0.8,  "high": 1.2,  "critical_low": 0.0,  "critical_high": 5.0},
+          "adult_male":      {"low": 0.8,  "high": 1.2,  "critical_low": 0.0,  "critical_high": 5.0},
+          "geriatric_male":  {"low": 0.8,  "high": 1.2,  "critical_low": 0.0,  "critical_high": 5.0},
+          "adult_female":    {"low": 0.8,  "high": 1.2,  "critical_low": 0.0,  "critical_high": 5.0},
+          "geriatric_female":{"low": 0.8,  "high": 1.2,  "critical_low": 0.0,  "critical_high": 5.0}
+        }
+      },
+      "aPTT": {
+        "unit": "seconds",
+        "aliases": ["Activated Partial Thromboplastin Time","APTT","PTT","Partial Thromboplastin Time"],
+        "description": "Clotting time via intrinsic pathway; elevated with heparin use or clotting factor deficiency",
+        "ranges": {
+          "infant":          {"low": 25.0, "high": 45.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "child":           {"low": 25.0, "high": 40.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "adult_male":      {"low": 25.0, "high": 35.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "geriatric_male":  {"low": 25.0, "high": 35.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "adult_female":    {"low": 25.0, "high": 35.0, "critical_low": 0.0,  "critical_high": 100.0},
+          "geriatric_female":{"low": 25.0, "high": 35.0, "critical_low": 0.0,  "critical_high": 100.0}
+        }
+      },
+      "Fibrinogen": {
+        "unit": "mg/dL",
+        "aliases": ["Plasma Fibrinogen","Serum Fibrinogen","Factor I","Fibrinogen Level"],
+        "description": "Clotting protein; elevated in inflammation, low in liver disease or DIC",
+        "ranges": {
+          "infant":          {"low": 150.0,"high": 400.0,"critical_low": 50.0, "critical_high": 800.0},
+          "child":           {"low": 200.0,"high": 400.0,"critical_low": 50.0, "critical_high": 800.0},
+          "adult_male":      {"low": 200.0,"high": 400.0,"critical_low": 50.0, "critical_high": 800.0},
+          "geriatric_male":  {"low": 200.0,"high": 400.0,"critical_low": 50.0, "critical_high": 800.0},
+          "adult_female":    {"low": 200.0,"high": 400.0,"critical_low": 50.0, "critical_high": 800.0},
+          "geriatric_female":{"low": 200.0,"high": 400.0,"critical_low": 50.0, "critical_high": 800.0}
+        }
+      }
+    }
+  }
+}

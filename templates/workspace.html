@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace — IMF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #0D1B3E;
+      --teal:        #0A7EA4;
+      --teal-light:  #E8F4F8;
+      --white:       #FFFFFF;
+      --off-white:   #F7F9FC;
+      --text:        #1a2b4a;
+      --muted:       #6B7C99;
+      --border:      #DCE4F0;
+      --critical-bg: #FFF0F0;
+      --critical-fg: #C0392B;
+      --abnormal-bg: #FFF8E8;
+      --abnormal-fg: #E67E22;
+      --normal-fg:   #27AE60;
+      --error:       #C0392B;
+      --radius:      12px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--navy);
+      height: 52px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px;
+      position: sticky; top: 0; z-index: 200;
+    }
+    .topbar-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .topbar-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 12px; color: var(--white); letter-spacing: 0.5px;
+    }
+    .topbar-name {
+      font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.85);
+    }
+    .topbar-back {
+      font-size: 13px; color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .topbar-back:hover { color: var(--white); }
+
+    /* ── LAYOUT ── */
+    .workspace {
+      max-width: 900px; margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    /* ── STEP INDICATOR ── */
+    .steps {
+      display: flex; align-items: center; gap: 0;
+      margin-bottom: 32px;
+    }
+    .step-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 500; color: var(--muted);
+    }
+    .step-item.active { color: var(--navy); }
+    .step-item.done   { color: var(--teal); }
+    .step-circle {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 600;
+      background: var(--white);
+    }
+    .step-item.active .step-circle { border-color: var(--navy); color: var(--navy); }
+    .step-item.done   .step-circle { border-color: var(--teal); background: var(--teal); color: var(--white); }
+    .step-connector {
+      flex: 1; height: 1px; background: var(--border);
+      margin: 0 8px; min-width: 24px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px; color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .card-subtitle {
+      font-size: 13px; color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* ── FORM ELEMENTS ── */
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.3px; text-transform: uppercase; }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      height: 42px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus { border-color: var(--teal); }
+    input.invalid { border-color: var(--error) !important; }
+
+    .field-error {
+      font-size: 11px; color: var(--error);
+      display: none;
+    }
+    .field-error.visible { display: block; }
+
+    /* ── PATHWAY TOGGLE ── */
+    .pathway-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .pathway-btn {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      cursor: pointer;
+      background: var(--white);
+      transition: border-color 0.15s, background 0.15s;
+      text-align: left;
+    }
+    .pathway-btn.active {
+      border-color: var(--teal);
+      background: var(--teal-light);
+    }
+    .pathway-btn-title {
+      font-size: 14px; font-weight: 600; color: var(--navy);
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 4px;
+    }
+    .pathway-btn-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    /* ── PATHWAY PANELS ── */
+    .pathway-panel { display: none; }
+    .pathway-panel.active { display: block; }
+
+    /* ── MANUAL ENTRY ── */
+    .search-row {
+      display: flex; gap: 10px; margin-bottom: 16px;
+    }
+    .search-row input {
+      flex: 1;
+    }
+    .btn-add {
+      height: 42px; padding: 0 18px;
+      background: var(--navy); color: var(--white);
+      border: none; border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .btn-add:hover { background: var(--teal); }
+
+    .search-dropdown {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-height: 200px; overflow-y: auto;
+      margin-bottom: 12px;
+      display: none;
+      box-shadow: 0 4px 16px rgba(13,27,62,0.08);
+    }
+    .search-dropdown.open { display: block; }
+    .dropdown-item {
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 13.5px;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.1s;
+    }
+    .dropdown-item:hover { background: var(--teal-light); }
+    .dropdown-item-unit { font-size: 11px; color: var(--muted); }
+
+    /* Selected param entry rows */
+    .param-entry-list { display: flex; flex-direction: column; gap: 8px; }
+    .param-entry-row {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .param-name  { flex: 1; font-size: 13.5px; font-weight: 500; color: var(--navy); }
+    .param-unit  { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .param-value-input {
+      width: 110px; height: 36px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 0 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      outline: none; background: var(--white);
+    }
+    .param-value-input:focus { border-color: var(--teal); }
+    .param-remove {
+      width: 28px; height: 28px;
+      border: none; background: none;
+      cursor: pointer; color: var(--muted);
+      font-size: 18px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      transition: background 0.15s, color 0.15s;
+    }
+    .param-remove:hover { background: var(--critical-bg); color: var(--critical-fg); }
+
+    /* ── PDF UPLOAD ── */
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: var(--teal);
+      background: var(--teal-light);
+    }
+    .drop-icon { font-size: 32px; margin-bottom: 10px; }
+    .drop-title { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+    .drop-sub   { font-size: 13px; color: var(--muted); }
+    #pdf-file-input { display: none; }
+    .file-selected {
+      margin-top: 12px;
+      background: var(--teal-light);
+      border: 1px solid rgba(10,126,164,0.3);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px; color: var(--teal);
+      display: none; align-items: center; gap: 8px;
+    }
+    .file-selected.visible { display: flex; }
+    .file-clear {
+      margin-left: auto;
+      cursor: pointer; color: var(--muted);
+      font-size: 16px; line-height: 1;
+      background: none; border: none;
+    }
+    .file-clear:hover { color: var(--critical-fg); }
+
+    /* ── SUBMIT ── */
+    .submit-row {
+      display: flex; justify-content: flex-end;
+      margin-top: 8px;
+    }
+    .btn-submit {
+      height: 46px; padding: 0 32px;
+      background: var(--navy); color: var(--white);
+      border: none; border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-submit:hover:not(:disabled) { background: var(--teal); }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      display: none;
+      animation: spin 0.7s linear infinite;
+    }
+    .btn-submit.loading .spinner { display: block; }
+    .btn-submit.loading .btn-text { opacity: 0.6; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── GLOBAL ERROR ── */
+    .global-error {
+      background: var(--critical-bg);
+      border: 1px solid rgba(192,57,43,0.3);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px; color: var(--critical-fg);
+      display: none; align-items: center; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .global-error.visible { display: flex; }
+
+    /* ── RESULTS SECTION ── */
+    #results-section { display: none; }
+    #results-section.visible { display: block; }
+
+    .result-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px; color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .result-sub { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+
+    /* Findings table */
+    .findings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+    .findings-table th {
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 12px;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      text-align: left;
+    }
+    .findings-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .findings-table tr:last-child td { border-bottom: none; }
+    .findings-table tr.critical td { background: var(--critical-bg); }
+    .findings-table tr.abnormal td { background: var(--abnormal-bg); }
+
+    .flag-badge {
+      display: inline-block;
+      padding: 3px 8px; border-radius: 100px;
+      font-size: 11px; font-weight: 600;
+    }
+    .flag-badge.critical { background: rgba(192,57,43,0.12); color: var(--critical-fg); }
+    .flag-badge.abnormal { background: rgba(230,126,34,0.12); color: var(--abnormal-fg); }
+
+    /* Synthesis blocks */
+    .synthesis-block {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    .synthesis-block-title {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .synthesis-block-title::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+    .synthesis-text {
+      font-size: 13.5px; color: var(--text);
+      line-height: 1.75; white-space: pre-line;
+    }
+
+    .urgency-badge {
+      display: inline-block;
+      padding: 6px 16px; border-radius: 100px;
+      font-weight: 700; font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .urgency-high     { background: rgba(192,57,43,0.1); color: var(--critical-fg); }
+    .urgency-moderate { background: rgba(230,126,34,0.1); color: var(--abnormal-fg); }
+    .urgency-low      { background: rgba(39,174,96,0.1);  color: var(--normal-fg); }
+
+    /* All-normal */
+    .all-normal-box {
+      text-align: center; padding: 40px;
+      background: rgba(39,174,96,0.06);
+      border: 1px solid rgba(39,174,96,0.2);
+      border-radius: 14px;
+    }
+    .all-normal-icon { font-size: 36px; margin-bottom: 12px; }
+    .all-normal-text { font-size: 16px; font-weight: 600; color: var(--normal-fg); }
+    .all-normal-sub  { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+    /* Download button */
+    .btn-download {
+      width: 100%;
+      height: 50px;
+      background: var(--teal); color: var(--white);
+      border: none; border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+    .btn-download:hover { background: var(--navy); }
+    .btn-download:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Disclaimer */
+    .disclaimer-note {
+      font-size: 11.5px; color: var(--muted);
+      line-height: 1.6; text-align: center;
+      margin-top: 16px; padding: 0 8px;
+    }
+
+    /* ── AGE REVEAL ── */
+    .age-reveal-anim {
+      animation: slideDown 0.3s ease;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .age-context-banner {
+      background: var(--teal-light);
+      border: 1px solid rgba(10,126,164,0.25);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--teal);
+      font-weight: 500;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .age-context-banner::before {
+      content: 'ℹ';
+      font-size: 15px;
+    }
+
+    /* ── CONTINUE BUTTON DISABLED STATE ── */
+    #btn-next-step1:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    #btn-next-step1:disabled:hover {
+      background: var(--navy);
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <a href="/" class="topbar-brand">
+      <div class="topbar-mark">IMF</div>
+      <span class="topbar-name">Intelligent Medical Facilitator</span>
+    </a>
+    <a href="/" class="topbar-back">← Back to home</a>
+  </div>
+
+  <div class="workspace">
+
+    <!-- STEP INDICATOR -->
+    <div class="steps" id="step-indicator">
+      <div class="step-item active" id="step-1">
+        <div class="step-circle">1</div>
+        <span>Patient Info</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" id="step-2">
+        <div class="step-circle">2</div>
+        <span>Lab Values</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" id="step-3">
+        <div class="step-circle">3</div>
+        <span>Results</span>
+      </div>
+    </div>
+
+    <!-- ── STEP 1: PATIENT REGISTRATION ── -->
+    <div id="panel-registration">
+      <div class="card">
+        <div class="card-title">Patient Registration</div>
+        <div class="card-subtitle">Enter patient details to personalise reference ranges</div>
+
+        <!-- Row 1: Names (always visible) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" placeholder="e.g. Umair" maxlength="8" autocomplete="off" />
+            <span class="field-error" id="err-first-name">Letters only, max 8 characters</span>
+          </div>
+          <div class="form-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" placeholder="e.g. Khan" maxlength="8" autocomplete="off" />
+            <span class="field-error" id="err-last-name">Letters only, max 8 characters</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Sex Category (always visible) -->
+        <div class="form-row" style="grid-template-columns: 1fr;">
+          <div class="form-group">
+            <label for="sex-category">Sex Category</label>
+            <select id="sex-category">
+              <option value="">— Select to continue —</option>
+              <option value="Children">Children</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <span class="field-error" id="err-sex">Please select a sex category</span>
+          </div>
+        </div>
+
+        <!-- Row 3: Age — hidden until sex category is chosen -->
+        <div id="age-row" style="display:none;">
+          <div class="age-reveal-anim">
+            <div class="age-context-banner" id="age-context-banner"></div>
+            <div class="form-group" style="margin-top:14px;">
+              <label for="age" id="age-label">Age (years)</label>
+              <input type="number" id="age" placeholder="—" min="0" max="120" />
+              <span class="field-error" id="err-age"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="submit-row" style="margin-top:20px;">
+          <button class="btn-submit" id="btn-next-step1" disabled>
+            <span class="btn-text">Continue</span>
+            <div class="spinner"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STEP 2: INPUT PATHWAY ── -->
+    <div id="panel-input" style="display:none;">
+      <div class="card">
+        <div class="card-title">Lab Values</div>
+        <div class="card-subtitle">Choose how you want to provide your lab data</div>
+
+        <!-- Pathway toggle -->
+        <div class="pathway-toggle">
+          <button class="pathway-btn active" id="toggle-manual" onclick="switchPathway('manual')">
+            <div class="pathway-btn-title">✏️ Manual Entry</div>
+            <div class="pathway-btn-desc">Search and type individual lab values directly</div>
+          </button>
+          <button class="pathway-btn" id="toggle-pdf" onclick="switchPathway('pdf')">
+            <div class="pathway-btn-title">📄 Upload PDF</div>
+            <div class="pathway-btn-desc">Upload a digital lab report PDF for automatic extraction</div>
+          </button>
+        </div>
+
+        <!-- ── MANUAL PANEL ── -->
+        <div class="pathway-panel active" id="panel-manual">
+          <div class="search-row">
+            <input type="text" id="param-search" placeholder="Search parameter (e.g. Hemoglobin, ALT, TSH)..." autocomplete="off" />
+          </div>
+          <div class="search-dropdown" id="search-dropdown"></div>
+          <div class="param-entry-list" id="param-entry-list">
+            <p style="font-size:13px;color:var(--muted);text-align:center;padding:16px 0;" id="no-params-hint">
+              Search for a parameter above to add it
+            </p>
+          </div>
+        </div>
+
+        <!-- ── PDF PANEL ── -->
+        <div class="pathway-panel" id="panel-pdf">
+          <div class="drop-zone" id="drop-zone" onclick="document.getElementById('pdf-file-input').click()">
+            <div class="drop-icon">📁</div>
+            <div class="drop-title">Click to upload or drag &amp; drop</div>
+            <div class="drop-sub">Digital PDF only &nbsp;·&nbsp; Max 2 MB</div>
+          </div>
+          <input type="file" id="pdf-file-input" accept=".pdf" />
+          <div class="file-selected" id="file-selected">
+            <span id="file-name-display">—</span>
+            <button class="file-clear" onclick="clearFile()" title="Remove file">✕</button>
+          </div>
+        </div>
+
+        <!-- Error + Submit -->
+        <div class="global-error" id="global-error">
+          <span>⚠</span>
+          <span id="global-error-text"></span>
+        </div>
+
+        <div class="submit-row" style="margin-top:20px; gap:12px; display:flex; justify-content:space-between;">
+          <button class="btn-ghost" style="height:46px; padding:0 22px; border-radius:10px; font-size:14px; cursor:pointer; border:1.5px solid var(--border); background:transparent; font-family:'DM Sans',sans-serif; font-weight:500;" onclick="goBackToStep1()">← Back</button>
+          <button class="btn-submit" id="btn-analyse">
+            <span class="btn-text">Analyse</span>
+            <div class="spinner"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STEP 3: RESULTS ── -->
+    <div id="results-section">
+      <div class="card">
+        <div class="result-heading" id="result-heading">Analysis Complete</div>
+        <div class="result-sub" id="result-sub"></div>
+        <div id="results-body"></div>
+      </div>
+
+      <button class="btn-download" id="btn-download">
+        ⬇ Download PDF Report
+      </button>
+      <p class="disclaimer-note">
+        This report is generated by IMF, an educational AI tool. It does not constitute a medical diagnosis
+        and must not replace consultation with a qualified healthcare professional.
+      </p>
+    </div>
+
+  </div><!-- /workspace -->
+
+  <script>
+    // ── Parameter catalogue injected from Flask ──────────────────────────────
+    const PARAMETERS = {{ parameters | tojson }};
+
+    // ── State ────────────────────────────────────────────────────────────────
+    let currentPathway = 'manual';
+    let selectedParams = {};   // { canonicalName: { unit, panel } }
+    let lastResult     = null; // stored for PDF download
+
+    // ── Step navigation ──────────────────────────────────────────────────────
+    function setStep(n) {
+      ['step-1','step-2','step-3'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        el.classList.remove('active','done');
+        if (i + 1 < n)  el.classList.add('done');
+        if (i + 1 === n) el.classList.add('active');
+      });
+    }
+
+    function goBackToStep1() {
+      document.getElementById('panel-registration').style.display = 'block';
+      document.getElementById('panel-input').style.display = 'none';
+      document.getElementById('results-section').classList.remove('visible');
+      setStep(1);
+    }
+
+    // ── Validation helpers ───────────────────────────────────────────────────
+    const nameRe = /^[A-Za-z]{1,8}$/;
+
+    function showErr(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg; el.classList.add('visible');
+    }
+    function clearErr(id) {
+      document.getElementById(id).classList.remove('visible');
+    }
+    function markInvalid(inputId) {
+      document.getElementById(inputId).classList.add('invalid');
+    }
+    function markValid(inputId) {
+      document.getElementById(inputId).classList.remove('invalid');
+    }
+
+    // ── Age range config per sex category ────────────────────────────────────
+    const AGE_CONFIG = {
+      Children: { min: 0,  max: 17,  label: 'Age (years)',
+                  hint: 'Children: ages 0 – 17. Ranges split into Infant (0–2) and Child (3–17) automatically.' },
+      Male:     { min: 18, max: 120, label: 'Age (years)',
+                  hint: 'Male: ages 18 – 120. Ranges split into Adult (18–65) and Geriatric (66+) automatically.' },
+      Female:   { min: 18, max: 120, label: 'Age (years)',
+                  hint: 'Female: ages 18 – 120. Ranges split into Adult (18–65) and Geriatric (66+) automatically.' },
+    };
+
+    // ── Sex Category → reveal & configure Age field ───────────────────────────
+    document.getElementById('sex-category').addEventListener('change', function () {
+      const sex     = this.value;
+      const ageRow  = document.getElementById('age-row');
+      const ageInput = document.getElementById('age');
+      const ageBanner = document.getElementById('age-context-banner');
+      const ageLabel  = document.getElementById('age-label');
+      const btn       = document.getElementById('btn-next-step1');
+
+      clearErr('err-sex'); markValid('sex-category');
+
+      if (!sex) {
+        ageRow.style.display = 'none';
+        ageInput.value = '';
+        btn.disabled = true;
+        return;
+      }
+
+      const cfg = AGE_CONFIG[sex];
+
+      // Update age field constraints and label
+      ageInput.min         = cfg.min;
+      ageInput.max         = cfg.max;
+      ageInput.placeholder = cfg.min + ' – ' + cfg.max;
+      ageInput.value       = '';
+      ageLabel.textContent = cfg.label;
+      ageBanner.textContent = cfg.hint;
+
+      // Reveal age row with animation (re-trigger by removing and re-adding)
+      ageRow.style.display = 'none';
+      void ageRow.offsetWidth; // force reflow to restart animation
+      ageRow.style.display = 'block';
+
+      clearErr('err-age');
+      markValid('age');
+      btn.disabled = false;
+    });
+
+    function validateStep1() {
+      let ok = true;
+      const fn   = document.getElementById('first-name').value.trim();
+      const ln   = document.getElementById('last-name').value.trim();
+      const sex  = document.getElementById('sex-category').value;
+      const age  = document.getElementById('age').value.trim();
+
+      if (!nameRe.test(fn)) { showErr('err-first-name','Letters only, max 8 characters'); markInvalid('first-name'); ok = false; }
+      else { clearErr('err-first-name'); markValid('first-name'); }
+
+      if (!nameRe.test(ln)) { showErr('err-last-name','Letters only, max 8 characters'); markInvalid('last-name'); ok = false; }
+      else { clearErr('err-last-name'); markValid('last-name'); }
+
+      if (!sex) { showErr('err-sex','Please select a sex category'); markInvalid('sex-category'); ok = false; }
+      else { clearErr('err-sex'); markValid('sex-category'); }
+
+      if (sex) {
+        const cfg    = AGE_CONFIG[sex];
+        const ageNum = parseInt(age, 10);
+        if (!age || isNaN(ageNum) || ageNum < cfg.min || ageNum > cfg.max) {
+          showErr('err-age', 'Enter a whole number between ' + cfg.min + ' and ' + cfg.max);
+          markInvalid('age'); ok = false;
+        } else { clearErr('err-age'); markValid('age'); }
+      }
+
+      return ok;
+    }
+
+    // ── Step 1 → Step 2 ──────────────────────────────────────────────────────
+    document.getElementById('btn-next-step1').addEventListener('click', () => {
+      if (!validateStep1()) return;
+      document.getElementById('panel-registration').style.display = 'none';
+      document.getElementById('panel-input').style.display = 'block';
+      setStep(2);
+    });
+
+    // ── Pathway switch ────────────────────────────────────────────────────────
+    function switchPathway(p) {
+      currentPathway = p;
+      document.getElementById('toggle-manual').classList.toggle('active', p === 'manual');
+      document.getElementById('toggle-pdf').classList.toggle('active', p === 'pdf');
+      document.getElementById('panel-manual').classList.toggle('active', p === 'manual');
+      document.getElementById('panel-pdf').classList.toggle('active', p === 'pdf');
+      hideGlobalError();
+    }
+
+    // ── Search bar ────────────────────────────────────────────────────────────
+    const searchInput   = document.getElementById('param-search');
+    const searchDropdown = document.getElementById('search-dropdown');
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) { searchDropdown.classList.remove('open'); return; }
+
+      const matches = PARAMETERS.filter(p =>
+        p.name.toLowerCase().includes(q) && !selectedParams[p.name]
+      ).slice(0, 8);
+
+      if (!matches.length) { searchDropdown.classList.remove('open'); return; }
+
+      searchDropdown.innerHTML = matches.map(p =>
+        `<div class="dropdown-item" onclick="addParam('${escHtml(p.name)}')">
+          <span>${escHtml(p.name)} <small style="color:var(--muted);font-size:11px;">(${escHtml(p.panel)})</small></span>
+          <span class="dropdown-item-unit">${escHtml(p.unit)}</span>
+        </div>`
+      ).join('');
+      searchDropdown.classList.add('open');
+    });
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#param-search') && !e.target.closest('#search-dropdown')) {
+        searchDropdown.classList.remove('open');
+      }
+    });
+
+    function addParam(name) {
+      const p = PARAMETERS.find(x => x.name === name);
+      if (!p || selectedParams[name]) return;
+      selectedParams[name] = { unit: p.unit, panel: p.panel };
+      searchDropdown.classList.remove('open');
+      searchInput.value = '';
+      renderParamList();
+    }
+
+    function removeParam(name) {
+      delete selectedParams[name];
+      renderParamList();
+    }
+
+    function renderParamList() {
+      const list = document.getElementById('param-entry-list');
+      const hint = document.getElementById('no-params-hint');
+      const keys = Object.keys(selectedParams);
+      if (!keys.length) {
+        list.innerHTML = '';
+        list.appendChild(hint);
+        return;
+      }
+      list.innerHTML = keys.map(name => {
+        const p = selectedParams[name];
+        return `<div class="param-entry-row" id="row-${cssId(name)}">
+          <span class="param-name">${escHtml(name)}</span>
+          <span class="param-unit">${escHtml(p.unit) || '—'}</span>
+          <input class="param-value-input" type="number" step="any"
+                 id="val-${cssId(name)}"
+                 placeholder="value" aria-label="${escHtml(name)} value" />
+          <button class="param-remove" onclick="removeParam('${escHtml(name)}')" title="Remove">✕</button>
+        </div>`;
+      }).join('');
+    }
+
+    function cssId(name) { return name.replace(/[^a-zA-Z0-9]/g, '_'); }
+    function escHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // ── PDF upload ────────────────────────────────────────────────────────────
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('pdf-file-input');
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files[0]) showSelectedFile(fileInput.files[0]);
+    });
+
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault(); dropZone.classList.remove('drag-over');
+      const f = e.dataTransfer.files[0];
+      if (f) { fileInput.files = e.dataTransfer.files; showSelectedFile(f); }
+    });
+
+    function showSelectedFile(file) {
+      document.getElementById('file-name-display').textContent = file.name;
+      document.getElementById('file-selected').classList.add('visible');
+    }
+    function clearFile() {
+      fileInput.value = '';
+      document.getElementById('file-selected').classList.remove('visible');
+    }
+
+    // ── Global error helpers ──────────────────────────────────────────────────
+    function showGlobalError(msg) {
+      const el = document.getElementById('global-error');
+      document.getElementById('global-error-text').textContent = msg;
+      el.classList.add('visible');
+    }
+    function hideGlobalError() {
+      document.getElementById('global-error').classList.remove('visible');
+    }
+
+    // ── Analyse ───────────────────────────────────────────────────────────────
+    document.getElementById('btn-analyse').addEventListener('click', async () => {
+      hideGlobalError();
+      const btn = document.getElementById('btn-analyse');
+
+      const patient = {
+        first_name:   document.getElementById('first-name').value.trim(),
+        last_name:    document.getElementById('last-name').value.trim(),
+        age:          parseInt(document.getElementById('age').value, 10),
+        sex_category: document.getElementById('sex-category').value,
+      };
+
+      let fetchOptions;
+
+      if (currentPathway === 'manual') {
+        const keys = Object.keys(selectedParams);
+        if (!keys.length) { showGlobalError('Please add at least one lab parameter.'); return; }
+
+        const parameters = {};
+        let anyValue = false;
+        for (const name of keys) {
+          const el = document.getElementById(`val-${cssId(name)}`);
+          const v  = el ? parseFloat(el.value) : NaN;
+          if (!isNaN(v)) { parameters[name] = v; anyValue = true; }
+        }
+        if (!anyValue) { showGlobalError('Please enter a numeric value for at least one parameter.'); return; }
+
+        fetchOptions = {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ ...patient, pathway: 'manual', parameters }),
+        };
+
+      } else {
+        if (!fileInput.files[0]) { showGlobalError('Please select a PDF file to upload.'); return; }
+
+        const fd = new FormData();
+        fd.append('pathway',      'pdf');
+        fd.append('first_name',   patient.first_name);
+        fd.append('last_name',    patient.last_name);
+        fd.append('age',          patient.age);
+        fd.append('sex_category', patient.sex_category);
+        fd.append('file',         fileInput.files[0]);
+
+        fetchOptions = { method: 'POST', body: fd };
+      }
+
+      // Loading state
+      btn.disabled = true; btn.classList.add('loading');
+
+      try {
+        const resp = await fetch('/api/analyse', fetchOptions);
+        const data = await resp.json();
+
+        if (!data.success) { showGlobalError(data.error || 'An error occurred.'); return; }
+
+        lastResult = data.result;
+        renderResults(data.result, patient);
+
+        // Show results step
+        document.getElementById('panel-input').style.display = 'none';
+        document.getElementById('results-section').classList.add('visible');
+        setStep(3);
+        document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+
+      } catch (err) {
+        showGlobalError('Network error. Please check your connection and try again.');
+      } finally {
+        btn.disabled = false; btn.classList.remove('loading');
+      }
+    });
+
+    // ── Render results ────────────────────────────────────────────────────────
+    function renderResults(result, patient) {
+      const body = document.getElementById('results-body');
+      document.getElementById('result-heading').textContent =
+        `Results for ${patient.first_name} ${patient.last_name}`;
+      document.getElementById('result-sub').textContent =
+        `Age ${patient.age} · ${patient.sex_category}`;
+
+      if (result.all_normal) {
+        body.innerHTML = `
+          <div class="all-normal-box">
+            <div class="all-normal-icon">✅</div>
+            <div class="all-normal-text">All values within normal range</div>
+            <div class="all-normal-sub">No abnormalities detected for your demographic.</div>
+          </div>`;
+        return;
+      }
+
+      // Findings table
+      let html = `<table class="findings-table">
+        <thead><tr>
+          <th>Parameter</th><th>Panel</th><th>Value</th><th>Unit</th>
+          <th>Reference Range</th><th>Flag</th><th>Direction</th>
+        </tr></thead><tbody>`;
+
+      for (const f of result.findings) {
+        const rowClass = f.flag === 'Critical Alert' ? 'critical' : 'abnormal';
+        const badgeClass = f.flag === 'Critical Alert' ? 'critical' : 'abnormal';
+        html += `<tr class="${rowClass}">
+          <td><strong>${escHtml(f.parameter)}</strong></td>
+          <td>${escHtml(f.panel)}</td>
+          <td><strong>${f.value}</strong></td>
+          <td>${escHtml(f.unit)}</td>
+          <td>${f.low} – ${f.high}</td>
+          <td><span class="flag-badge ${badgeClass}">${escHtml(f.flag)}</span></td>
+          <td>${escHtml(f.direction)}</td>
+        </tr>`;
+      }
+      html += '</tbody></table>';
+
+      // Synthesis sections
+      if (result.synthesis) {
+        const sections = parseSynthesis(result.synthesis);
+        const sectionOrder = [
+          { key: 'plain-english breakdown', icon: '📋', label: 'Plain-English Breakdown' },
+          { key: 'overall urgency level',   icon: '⚠️', label: 'Overall Urgency Level' },
+          { key: 'consultation recommendations', icon: '🏥', label: 'Consultation Recommendations' },
+          { key: 'lifestyle & diet adjustments', icon: '🥗', label: 'Lifestyle & Diet Adjustments' },
+          { key: 'doctor follow-up questions',   icon: '❓', label: 'Doctor Follow-up Questions' },
+        ];
+
+        for (const s of sectionOrder) {
+          const key = Object.keys(sections).find(k => k.toLowerCase().includes(s.key.split(' ')[0]) || s.key.includes(k.toLowerCase()));
+          const content = sections[key] || '';
+          if (!content) continue;
+
+          let inner = '';
+          if (s.key === 'overall urgency level') {
+            const lines     = content.split('\n').filter(l => l.trim());
+            const firstLine = lines[0] || '';
+            const rest      = lines.slice(1).join('\n');
+            const uClass    = firstLine.toLowerCase().includes('high') ? 'urgency-high'
+                            : firstLine.toLowerCase().includes('moderate') ? 'urgency-moderate'
+                            : 'urgency-low';
+            inner = `<span class="urgency-badge ${uClass}">${escHtml(firstLine)}</span>
+                    <div class="synthesis-text">${escHtml(rest)}</div>`;
+          } else {
+            inner = `<div class="synthesis-text">${escHtml(content)}</div>`;
+          }
+
+          html += `<div class="synthesis-block">
+            <div class="synthesis-block-title">${s.icon} ${s.label}</div>
+            ${inner}
+          </div>`;
+        }
+      }
+
+      body.innerHTML = html;
+    }
+
+    function parseSynthesis(text) {
+      const sections = {};
+      let currentKey = null, lines = [];
+      for (const line of text.split('\n')) {
+        if (line.trim().startsWith('##')) {
+          if (currentKey) sections[currentKey] = lines.join('\n').trim();
+          currentKey = line.replace(/^##\s*/, '').trim().toLowerCase();
+          lines = [];
+        } else if (currentKey !== null) {
+          lines.push(line);
+        }
+      }
+      if (currentKey) sections[currentKey] = lines.join('\n').trim();
+      return sections;
+    }
+
+    // ── PDF Download ──────────────────────────────────────────────────────────
+    document.getElementById('btn-download').addEventListener('click', async () => {
+      if (!lastResult) return;
+      const btn = document.getElementById('btn-download');
+      btn.disabled = true; btn.textContent = 'Generating PDF…';
+
+      try {
+        const resp = await fetch('/api/report', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ result: lastResult }),
+        });
+
+        if (!resp.ok) {
+          const err = await resp.json().catch(() => ({}));
+          showGlobalError(err.error || 'Failed to generate PDF.');
+          return;
+        }
+
+        // Trigger browser download
+        const blob     = await resp.blob();
+        const url      = URL.createObjectURL(blob);
+        const a        = document.createElement('a');
+        const fname    = `IMF_Report_${lastResult.patient.first_name}_${lastResult.patient.last_name}.pdf`;
+        a.href         = url;
+        a.download     = fname;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        // Clear result from memory
+        lastResult = null;
+
+      } catch (err) {
+        showGlobalError('Network error while generating PDF.');
+      } finally {
+        btn.disabled = false; btn.innerHTML = '⬇ Download PDF Report';
+      }
+    });
+  </script>
+</body>
+</html>
