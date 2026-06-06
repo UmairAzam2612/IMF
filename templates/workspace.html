@@ -540,7 +540,7 @@
             <div class="age-context-banner" id="age-context-banner"></div>
             <div class="form-group" style="margin-top:14px;">
               <label for="age" id="age-label">Age (years)</label>
-              <input type="number" id="age" placeholder="—" min="0" max="120" />
+              <input type="number" id="age" placeholder="—" min="0" max="120" step="1"/>
               <span class="field-error" id="err-age"></span>
             </div>
           </div>
@@ -712,6 +712,7 @@
       ageInput.min         = cfg.min;
       ageInput.max         = cfg.max;
       ageInput.placeholder = cfg.min + ' – ' + cfg.max;
+      ageInput.step        = 1;
       ageInput.value       = '';
       ageLabel.textContent = cfg.label;
       ageBanner.textContent = cfg.hint;
@@ -725,6 +726,10 @@
       markValid('age');
       btn.disabled = false;
     });
+    document.getElementById('age').addEventListener('keydown', function(e) {
+    const blocked = ['.', ',', 'e', 'E', '+', '-', '%'];
+    if (blocked.includes(e.key)) e.preventDefault();
+});
 
     function validateStep1() {
       let ok = true;
